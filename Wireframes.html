@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fit With Me — Wireframe Explorations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#2d2d2d;
+    --ink2:#6b6b6b;
+    --paper:#f7f5f1;
+    --gold:#c9a96e;
+    --blush:#e8d5c4;
+    --grey:#d9d6d0;
+    --line:#bdbab4;
+    --sketch: 14px 8px 16px 10px / 10px 16px 8px 14px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:#e9e6e0;
+    color:var(--ink);
+    font-family:'Kalam',cursive;
+    background-image:
+      linear-gradient(rgba(0,0,0,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,.035) 1px, transparent 1px);
+    background-size:26px 26px;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- top toolbar ---------- */
+  .toolbar{
+    position:sticky;top:0;z-index:50;
+    display:flex;flex-wrap:wrap;gap:14px;align-items:center;
+    padding:14px 22px;
+    background:rgba(247,245,241,.92);
+    backdrop-filter:blur(6px);
+    border-bottom:2px dashed var(--line);
+  }
+  .brandmark{font-family:'Caveat',cursive;font-weight:700;font-size:26px;letter-spacing:.5px;color:var(--ink);}
+  .brandmark small{display:block;font-family:'Kalam';font-weight:300;font-size:11px;color:var(--ink2);letter-spacing:2px;text-transform:uppercase;margin-top:-4px;}
+  .tabs{display:flex;gap:10px;margin-left:8px;}
+  .tab{
+    font-family:'Caveat',cursive;font-size:20px;cursor:pointer;
+    padding:6px 18px;background:#fff;color:var(--ink);
+    border:2px solid var(--ink);border-radius:var(--sketch);
+    box-shadow:3px 3px 0 rgba(45,45,45,.12);transition:transform .12s,box-shadow .12s;
+  }
+  .tab:hover{transform:translate(-1px,-1px);box-shadow:4px 5px 0 rgba(45,45,45,.18);}
+  .tab.active{background:var(--gold);border-color:var(--ink);box-shadow:3px 3px 0 rgba(45,45,45,.28);}
+  .spacer{flex:1;}
+  .toggle{
+    font-family:'Kalam';font-size:14px;cursor:pointer;user-select:none;
+    display:flex;align-items:center;gap:7px;padding:6px 12px;
+    background:#fff;border:2px solid var(--line);border-radius:var(--sketch);
+  }
+  .toggle .dot{width:14px;height:14px;border:2px solid var(--ink);border-radius:4px;background:#fff;display:inline-block;}
+  .toggle.on .dot{background:var(--gold);}
+  .seg{display:flex;border:2px solid var(--ink);border-radius:var(--sketch);overflow:hidden;background:#fff;}
+  .seg button{font-family:'Kalam';font-size:14px;border:0;background:transparent;padding:6px 14px;cursor:pointer;color:var(--ink2);}
+  .seg button.active{background:var(--ink);color:#fff;}
+
+  /* ---------- stage ---------- */
+  .stage{padding:34px 18px 90px;display:flex;justify-content:center;}
+  .device{
+    width:min(1080px,96vw);
+    background:var(--paper);
+    border:3px solid var(--ink);
+    border-radius:18px 14px 18px 14px;
+    box-shadow:10px 12px 0 rgba(45,45,45,.10);
+    overflow:hidden;
+    transition:width .25s ease;
+  }
+  body.mobile .device{width:392px;}
+  .browserbar{
+    display:flex;align-items:center;gap:8px;padding:9px 14px;background:#efece6;border-bottom:2px solid var(--line);
+  }
+  .browserbar i{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink);display:inline-block;}
+  .browserbar .url{flex:1;margin-left:8px;height:18px;border:2px solid var(--line);border-radius:8px;background:#fff;
+    font-family:'Kalam';font-size:11px;color:var(--ink2);display:flex;align-items:center;padding:0 10px;}
+  .page{position:relative;}
+  .page[hidden]{display:none;}
+
+  /* ---------- wireframe primitives ---------- */
+  .sec{position:relative;padding:30px 40px;border-bottom:2px dashed var(--line);}
+  body.mobile .sec{padding:22px 18px;}
+  .sectab{
+    position:absolute;top:-1px;left:0;
+    font-family:'Kalam';font-weight:700;font-size:11px;letter-spacing:1px;text-transform:uppercase;
+    background:var(--ink);color:#fff;padding:3px 10px;border-radius:0 0 10px 0;
+  }
+  .secttl{font-family:'Caveat',cursive;font-weight:700;font-size:13px;color:var(--ink2);
+    position:absolute;top:4px;left:54px;letter-spacing:.5px;}
+
+  .row{display:flex;gap:18px;}
+  .col{display:flex;flex-direction:column;gap:14px;}
+  .center{align-items:center;text-align:center;justify-content:center;}
+  body.mobile .row{flex-direction:column;}
+
+  .box{border:2px solid var(--ink);border-radius:var(--sketch);background:#fff;padding:16px;}
+  .box.blush{background:var(--blush);}
+  .box.grey{background:#efece6;}
+  .box.dark{background:#3a3a3a;border-color:#3a3a3a;color:#fff;}
+
+  .img{
+    border:2px solid var(--ink);border-radius:var(--sketch);min-height:110px;position:relative;
+    background:
+      linear-gradient(to top right, transparent calc(50% - 1px), var(--line) calc(50% - 1px), var(--line) calc(50% + 1px), transparent calc(50% + 1px)),
+      linear-gradient(to top left, transparent calc(50% - 1px), var(--line) calc(50% - 1px), var(--line) calc(50% + 1px), transparent calc(50% + 1px)),
+      #ece9e3;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .img span{font-family:'Kalam';font-size:12px;color:var(--ink2);background:#ece9e3;padding:2px 8px;border-radius:6px;}
+  .img.tall{min-height:230px;}
+  .img.hero{min-height:300px;}
+  body.mobile .img.hero{min-height:240px;}
+
+  .line{height:9px;background:var(--line);border-radius:6px;width:90%;}
+  .line.t{height:18px;background:#b4b1ab;width:70%;}
+  .line.t.big{height:26px;width:80%;}
+  .line.sm{height:7px;}
+  .stack>.line{margin:0;}
+  .stack{display:flex;flex-direction:column;gap:9px;}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;font-family:'Caveat',cursive;font-weight:700;
+    font-size:18px;padding:8px 20px;border:2px solid var(--ink);border-radius:var(--sketch);background:#fff;}
+  .btn.gold{background:var(--gold);}
+  .btn.ghost{background:transparent;}
+
+  .chip{display:inline-flex;align-items:center;gap:5px;font-family:'Kalam';font-size:12px;
+    border:2px solid var(--ink);border-radius:20px;padding:3px 11px;background:#fff;}
+  .chip b{color:var(--gold);}
+
+  .navlinks{display:flex;gap:14px;}
+  .navlinks span{height:8px;width:46px;background:var(--line);border-radius:5px;}
+
+  .icon{width:34px;height:34px;border:2px solid var(--ink);border-radius:var(--sketch);
+    display:flex;align-items:center;justify-content:center;font-family:'Caveat';font-weight:700;color:var(--gold);}
+
+  .badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+    font-family:'Caveat',cursive;font-weight:700;font-size:14px;background:var(--gold);color:var(--ink);
+    border:2px solid var(--ink);border-radius:14px;padding:2px 14px;white-space:nowrap;}
+
+  .stars{font-family:'Kalam';letter-spacing:2px;color:var(--gold);font-size:15px;}
+
+  .acc{display:flex;align-items:center;justify-content:space-between;border:2px solid var(--ink);
+    border-radius:var(--sketch);padding:11px 14px;background:#fff;}
+  .acc .q{height:9px;width:60%;background:var(--line);border-radius:5px;}
+  .acc .pm{font-family:'Caveat';font-weight:700;font-size:20px;}
+
+  .input{border:2px solid var(--ink);border-radius:var(--sketch);background:#fff;height:34px;display:flex;align-items:center;padding:0 12px;}
+  .input span{font-family:'Kalam';font-size:12px;color:var(--ink2);}
+  .input.area{height:78px;align-items:flex-start;padding-top:9px;}
+
+  /* hero overlay note */
+  .overlay{position:absolute;inset:0;background:rgba(45,45,45,.14);border-radius:var(--sketch);display:flex;align-items:center;justify-content:center;}
+
+  /* ---------- annotations ---------- */
+  .note{
+    font-family:'Caveat',cursive;font-weight:600;font-size:16px;color:#b5742b;
+    display:inline-flex;align-items:flex-start;gap:6px;line-height:1.15;
+  }
+  .note::before{content:"✎";font-size:14px;}
+  .callout{
+    position:absolute;font-family:'Caveat',cursive;font-weight:600;font-size:16px;color:#b5742b;
+    max-width:190px;line-height:1.12;z-index:3;
+  }
+  body.no-notes .note,body.no-notes .callout{display:none !important;}
+  .tagL{font-family:'Kalam';font-size:11px;color:var(--ink2);text-transform:uppercase;letter-spacing:1px;}
+
+  .concept{
+    margin:0;padding:18px 40px;background:#fff;border-bottom:2px solid var(--ink);
+    display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;
+  }
+  body.mobile .concept{padding:16px 18px;}
+  .concept h2{font-family:'Caveat',cursive;font-weight:700;font-size:30px;margin:0;color:var(--ink);}
+  .concept p{font-family:'Kalam';font-size:14px;color:var(--ink2);margin:0;max-width:640px;}
+  .concept .pill{font-family:'Kalam';font-size:11px;letter-spacing:1px;text-transform:uppercase;
+    background:var(--blush);border:2px solid var(--ink);border-radius:20px;padding:3px 12px;}
+
+  .mobnote{font-family:'Caveat';font-weight:600;font-size:15px;color:#b5742b;text-align:center;padding:14px;}
+  body:not(.mobile) .mobonly{display:none;}
+
+  .footnote{max-width:1080px;margin:26px auto 0;text-align:center;font-family:'Caveat';font-size:18px;color:var(--ink2);}
+</style>
+</head>
+<body class="">
+
+  <div class="toolbar">
+    <div class="brandmark">Fit With Me<small>Wireframes</small></div>
+    <div class="tabs" id="tabs">
+      <div class="tab active" data-go="A">A · Editorial Calm</div>
+      <div class="tab" data-go="B">B · Editorial Split</div>
+      <div class="tab" data-go="C">C · Immersive</div>
+    </div>
+    <div class="spacer"></div>
+    <div class="toggle on" id="noteToggle"><span class="dot"></span> Annotations</div>
+    <div class="seg" id="device">
+      <button class="active" data-dev="desktop">Desktop</button>
+      <button data-dev="mobile">Mobile</button>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="device">
+      <div class="browserbar">
+        <i></i><i></i><i></i>
+        <div class="url">fitwithme.com — Personal Training Gym</div>
+      </div>
+      <div id="pageA" class="page"></div>
+      <div id="pageB" class="page" hidden></div>
+      <div id="pageC" class="page" hidden></div>
+    </div>
+  </div>
+  <div class="footnote">Low-fi structure only — colors &amp; type are indicative. Pick a direction and I'll build the full polished site.</div>
+
+<script>
+/* ---------------- wireframe primitive helpers ---------------- */
+const lines = (arr) => `<div class="stack">${arr.map(w=>`<div class="line" style="width:${w}"></div>`).join('')}</div>`;
+const title = (w='70%',big=false)=>`<div class="line t${big?' big':''}" style="width:${w}"></div>`;
+const img = (label='IMG', cls='')=>`<div class="img ${cls}"><span>${label}</span></div>`;
+const btn = (t,gold=false,extra='')=>`<div class="btn ${gold?'gold':''} ${extra}">${t}</div>`;
+const chip = (t)=>`<span class="chip"><b>✓</b> ${t}</span>`;
+const icon = (l)=>`<div class="icon">${l}</div>`;
+const stars = ()=>`<div class="stars">★★★★★</div>`;
+const note = (t)=>`<span class="note">${t}</span>`;
+
+function sec(num,name,body){
+  return `<section class="sec"><div class="sectab">${num}</div><div class="secttl">${name}</div>${body}</section>`;
+}
+function concept(letter,h,desc,pills){
+  return `<div class="concept"><h2>${letter} · ${h}</h2>${pills.map(p=>`<span class="pill">${p}</span>`).join('')}<p>${desc}</p></div>`;
+}
+
+/* service / pricing data reused */
+const SERVICES=[['◷','1-on-1 Coaching'],['⬡','Strength Programs'],['❤','Nutrition Plans']];
+const TIERS=[['Starter','$97'],['Growth','$197'],['Premium','$397']];
+
+/* card builders */
+function serviceCard([ic,nm],cls=''){
+  return `<div class="box ${cls}" style="flex:1">${icon(ic)}<div style="height:10px"></div>${title('80%')}<div style="height:8px"></div>${lines(['95%','70%'])}</div>`;
+}
+function priceCard([nm,pr],popular=false){
+  return `<div class="box ${popular?'blush':''}" style="flex:1;position:relative;${popular?'transform:scale(1.04)':''}">
+    ${popular?'<div class="badge">★ Most Popular</div>':''}
+    <div style="text-align:center">${title('50%')}<div style="height:6px"></div>
+    <div style="font-family:Caveat;font-weight:700;font-size:34px">${pr}<span style="font-size:14px;color:var(--ink2)">/mo</span></div></div>
+    <div style="height:10px"></div>${lines(['100%','90%','100%','80%'])}
+    <div style="height:12px"></div>${btn('Choose',popular)}</div>`;
+}
+function testiCard(city){
+  return `<div class="box" style="flex:1">${stars()}<div style="height:8px"></div>${lines(['100%','95%','70%'])}
+    <div style="height:10px"></div><div class="row" style="gap:9px;align-items:center">
+    <div class="img" style="width:38px;min-height:38px;border-radius:50%"><span style="font-size:9px">◐</span></div>
+    <div class="stack" style="flex:1"><div class="line" style="width:55%"></div><div class="line sm" style="width:40%;background:var(--gold)"></div></div></div>
+    <div class="tagL" style="margin-top:6px">${city}</div></div>`;
+}
+function blogCard(cat){
+  return `<div class="box" style="flex:1;padding:0;overflow:hidden">${img('article','tall')}
+    <div style="padding:14px"><span class="chip" style="border-color:var(--gold)">${cat}</span>
+    <div style="height:9px"></div>${title('92%')}<div style="height:7px"></div>${lines(['100%','60%'])}
+    <div style="height:9px"></div><span class="note" style="color:var(--gold)">Read More →</span></div></div>`;
+}
+function faqRow(){return `<div class="acc"><div class="q"></div><div class="pm">+</div></div>`;}
+
+/* ================= DIRECTION A — Editorial Calm ================= */
+function dirA(){
+  let h='';
+  h+=concept('A','Editorial Calm','Symmetrical &amp; serene. Everything sits on a centered axis with generous white space — the classic luxury-spa feel. Calm, trustworthy, timeless.',['Symmetrical','White space','Centered']);
+
+  // header
+  h+=sec('Header','sticky · transparent → white on scroll',
+    `<div class="row" style="align-items:center;justify-content:center;position:relative">
+       <div class="navlinks"><span></span><span></span></div>
+       <div class="brandmark" style="margin:0 26px;font-size:22px">Fit With Me</div>
+       <div class="navlinks"><span></span><span></span></div>
+       <span class="callout" style="right:0;top:-6px">logo centered,<br>nav split L/R</span>
+     </div>`);
+
+  // hero
+  h+=sec('Hero','full-screen · centered',
+    `<div style="position:relative">${img('HERO — gym / trainer','hero')}
+      <div class="overlay" style="flex-direction:column;gap:12px">
+        <div style="width:60%">${title('100%',true)}</div>
+        <div style="width:46%">${lines(['100%','80%'])}</div>
+        ${btn('Get Started Today',true)}
+      </div>
+      <span class="callout" style="left:14px;bottom:10px">dark overlay,<br>everything centered</span>
+     </div>`);
+
+  // about
+  h+=sec('About / Trust','image + story, badges centered',
+    `<div class="row"><div style="flex:1">${img('founder / studio','tall')}</div>
+      <div class="col" style="flex:1;justify-content:center">${title('85%')}${lines(['100%','95%','100%','70%'])}</div></div>
+      <div style="height:16px"></div>
+      <div class="row center" style="justify-content:center;gap:14px">${chip('5-Star Rated')}${chip('200+ Clients')}${chip('US-Based')}</div>`);
+
+  // services
+  h+=sec('Services','3 equal cards',
+    `<div class="center" style="display:flex;flex-direction:column">${title('40%')}</div><div style="height:14px"></div>
+     <div class="row">${SERVICES.map(s=>serviceCard(s,'blush')).join('')}</div>
+     <div style="text-align:right">${note('hover → gold border')}</div>`);
+
+  // pricing
+  h+=sec('Pricing','3 tiers, middle elevated',
+    `<div class="center" style="display:flex;flex-direction:column">${title('35%')}</div><div style="height:18px"></div>
+     <div class="row" style="align-items:center">${priceCard(TIERS[0])}${priceCard(TIERS[1],true)}${priceCard(TIERS[2])}</div>`);
+
+  // testimonials
+  h+=sec('Testimonials','3 cards',
+    `<div class="center" style="display:flex;flex-direction:column">${title('45%')}</div><div style="height:14px"></div>
+     <div class="row">${testiCard('Austin, TX')}${testiCard('Denver, CO')}${testiCard('Miami, FL')}</div>`);
+
+  // blog
+  h+=sec('Blog (SEO)','3 cards',
+    `<div class="center" style="display:flex;flex-direction:column">${title('40%')}</div><div style="height:14px"></div>
+     <div class="row">${blogCard('Training')}${blogCard('Nutrition')}${blogCard('Mindset')}</div>`);
+
+  // faq
+  h+=sec('FAQ','narrow centered accordion',
+    `<div style="max-width:560px;margin:0 auto"><div class="center" style="display:flex;flex-direction:column">${title('55%')}</div>
+      <div style="height:12px"></div><div class="col">${faqRow()}${faqRow()}${faqRow()}${faqRow()}${faqRow()}</div></div>`);
+
+  // contact
+  h+=sec('Contact','narrow centered form',
+    `<div style="max-width:540px;margin:0 auto" class="col">
+      <div class="input"><span>Name</span></div><div class="input"><span>Email</span></div>
+      <div class="input"><span>Service Interest  ▾</span></div><div class="input area"><span>Message…</span></div>
+      ${btn('Send Message',true)}<div style="text-align:center">${note('responds within 24 hrs')}</div></div>`);
+
+  // footer
+  h+=sec('Footer','centered stacked',
+    `<div class="center col" style="align-items:center"><div class="brandmark" style="font-size:22px">Fit With Me</div>
+      <div class="navlinks" style="justify-content:center">${'<span></span>'.repeat(4)}</div>
+      <div class="row" style="gap:10px;justify-content:center">${icon('in')}${icon('ig')}${icon('p')}</div>
+      <div class="line sm" style="width:60%"></div></div>`);
+
+  return h;
+}
+
+/* ================= DIRECTION B — Editorial Split ================= */
+function dirB(){
+  let h='';
+  h+=concept('B','Editorial Split','Asymmetric magazine grid. Split hero, overlapping panels, sticky side-headings and staggered cards. Modern, fashion-editorial, confident.',['Asymmetric','Magazine grid','Overlap']);
+
+  h+=sec('Header','thin sticky bar',
+    `<div class="row" style="align-items:center;justify-content:space-between">
+       <div class="brandmark" style="font-size:22px">Fit With Me</div>
+       <div class="navlinks"><span></span><span></span><span></span><span></span>${btn('Get Started',true)}</div></div>`);
+
+  h+=sec('Hero','split · text 55% / image 45%',
+    `<div class="row" style="gap:0;border:2px solid var(--ink);border-radius:var(--sketch);overflow:hidden">
+       <div class="box blush" style="flex:1.25;border:0;border-radius:0;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:26px">
+         <div class="tagL">Personal Training Gym</div>${title('95%',true)}${title('70%',true)}${lines(['100%','85%'])}
+         <div class="row" style="gap:10px">${btn('Get Started Today',true)}${btn('Our Story',false,'ghost')}</div></div>
+       <div style="flex:1">${img('HERO image','hero')}</div>
+       <span class="callout" style="left:18px;bottom:8px">headline left,<br>image bleeds right</span></div>`);
+
+  h+=sec('About / Trust','offset image + overlapping card',
+    `<div class="row" style="position:relative">
+       <div style="flex:1.3">${img('studio — large','tall')}</div>
+       <div class="box" style="flex:1;align-self:center;margin-left:-50px;z-index:2;box-shadow:6px 7px 0 rgba(45,45,45,.12)">
+         ${title('70%')}${lines(['100%','95%','80%'])}<div style="height:10px"></div>
+         <div class="col" style="gap:7px">${chip('5-Star Rated')}${chip('200+ Clients')}${chip('US-Based')}</div></div>
+       <span class="callout" style="right:0;top:-4px">card overlaps<br>the photo</span></div>`);
+
+  h+=sec('Services','sticky heading + staggered cards',
+    `<div class="row">
+       <div style="flex:.8" class="col"><div class="tagL">What we do</div>${title('90%')}${lines(['100%','70%'])}<div class="note">sticky while cards scroll</div></div>
+       <div style="flex:1.6" class="col">
+         <div class="row">${serviceCard(SERVICES[0])}</div>
+         <div class="row" style="margin-left:40px">${serviceCard(SERVICES[1],'blush')}</div>
+         <div class="row">${serviceCard(SERVICES[2])}</div></div></div>`);
+
+  h+=sec('Pricing','wide horizontal rows',
+    `<div class="col">
+       <div class="box row" style="align-items:center;gap:20px"><div style="flex:1">${title('40%')}<div class="stars" style="color:var(--ink2)">Starter · $97/mo</div></div><div style="flex:1.4">${lines(['100%','80%'])}</div>${btn('Choose')}</div>
+       <div class="box blush row" style="align-items:center;gap:20px;position:relative;transform:scale(1.02)"><div class="badge" style="left:24px;transform:none">★ Most Popular</div><div style="flex:1">${title('40%')}<div class="stars" style="color:var(--ink)">Growth · $197/mo</div></div><div style="flex:1.4">${lines(['100%','80%'])}</div>${btn('Choose',true)}</div>
+       <div class="box row" style="align-items:center;gap:20px"><div style="flex:1">${title('40%')}<div class="stars" style="color:var(--ink2)">Premium · $397/mo</div></div><div style="flex:1.4">${lines(['100%','80%'])}</div>${btn('Choose')}</div>
+     </div>`);
+
+  h+=sec('Testimonials','alternating left / right',
+    `<div class="col" style="gap:18px">
+       <div class="row" style="align-items:center"><div class="img" style="width:64px;min-height:64px;border-radius:50%"><span style="font-size:9px">◐</span></div><div class="box" style="flex:1">${stars()}${lines(['100%','70%'])}<div class="tagL">Austin, TX</div></div></div>
+       <div class="row" style="align-items:center"><div class="box" style="flex:1">${stars()}${lines(['100%','70%'])}<div class="tagL" style="text-align:right">Denver, CO</div></div><div class="img" style="width:64px;min-height:64px;border-radius:50%"><span style="font-size:9px">◐</span></div></div>
+       <div class="row" style="align-items:center"><div class="img" style="width:64px;min-height:64px;border-radius:50%"><span style="font-size:9px">◐</span></div><div class="box" style="flex:1">${stars()}${lines(['100%','70%'])}<div class="tagL">Miami, FL</div></div></div></div>`);
+
+  h+=sec('Blog (SEO)','1 featured + 2 stacked',
+    `<div class="row"><div style="flex:1.4">${blogCard('Featured · Training')}</div>
+      <div class="col" style="flex:1">
+        <div class="box row" style="gap:12px;padding:10px"><div class="img" style="width:90px;min-height:70px"><span style="font-size:9px">img</span></div><div class="col" style="flex:1;gap:6px">${title('90%')}${lines(['100%'])}<span class="note" style="color:var(--gold)">Read →</span></div></div>
+        <div class="box row" style="gap:12px;padding:10px"><div class="img" style="width:90px;min-height:70px"><span style="font-size:9px">img</span></div><div class="col" style="flex:1;gap:6px">${title('90%')}${lines(['100%'])}<span class="note" style="color:var(--gold)">Read →</span></div></div></div></div>`);
+
+  h+=sec('FAQ','heading left / accordion right',
+    `<div class="row"><div style="flex:.8" class="col"><div class="tagL">Questions</div>${title('80%')}${lines(['100%','60%'])}</div>
+      <div style="flex:1.6" class="col">${faqRow()}${faqRow()}${faqRow()}${faqRow()}${faqRow()}</div></div>`);
+
+  h+=sec('Contact','info left / form right',
+    `<div class="row"><div class="box blush" style="flex:1" class="col">${title('70%')}${lines(['100%','85%'])}<div style="height:10px"></div>${chip('hello@fitwithme.com')}<div style="height:6px"></div>${chip('Responds in 24h')}</div>
+      <div class="col" style="flex:1.2"><div class="row"><div class="input" style="flex:1"><span>Name</span></div><div class="input" style="flex:1"><span>Email</span></div></div>
+      <div class="input"><span>Service Interest ▾</span></div><div class="input area"><span>Message…</span></div>${btn('Send Message',true)}</div></div>`);
+
+  h+=sec('Footer','multi-column',
+    `<div class="row"><div style="flex:1.4"><div class="brandmark" style="font-size:22px">Fit With Me</div><div class="line sm" style="width:80%"></div></div>
+      <div class="navlinks col" style="flex:1;gap:8px"><span></span><span></span><span></span></div>
+      <div class="navlinks col" style="flex:1;gap:8px"><span></span><span></span><span></span></div>
+      <div class="row" style="gap:10px;flex:1;align-items:flex-start">${icon('in')}${icon('ig')}${icon('p')}</div></div>`);
+
+  return h;
+}
+
+/* ================= DIRECTION C — Immersive Full-Bleed ================= */
+function dirC(){
+  let h='';
+  h+=concept('C','Immersive Full-Bleed','Image-forward and bold. Edge-to-edge photography, alternating dark bands and large type. High-impact, aspirational, "strong looks good on you".',['Full-bleed','Bold bands','Image-first']);
+
+  h+=sec('Header','transparent minimal',
+    `<div class="row" style="align-items:center;justify-content:space-between"><div class="brandmark" style="font-size:22px">Fit With Me</div>
+       <div class="row" style="gap:12px;align-items:center"><span class="tagL">Menu</span><div class="icon">≡</div></div>
+       <span class="callout" style="left:120px;top:-4px">ultra-minimal,<br>menu hidden</span></div>`);
+
+  h+=sec('Hero','full-bleed image · text bottom-left',
+    `<div style="position:relative">${img('FULL-BLEED HERO','hero')}
+       <div class="overlay" style="justify-content:flex-start;align-items:flex-end;background:linear-gradient(0deg,rgba(45,45,45,.35),rgba(45,45,45,.05))">
+         <div class="col" style="padding:24px;max-width:60%;gap:10px">${title('100%',true)}${title('70%',true)}${lines(['90%','60%'])}${btn('Get Started Today',true)}</div></div>
+       <span class="callout" style="right:14px;top:14px">text anchored<br>bottom-left</span></div>`);
+
+  h+=sec('About / Trust','image band + overlay panel',
+    `<div style="position:relative">${img('lifestyle band','tall')}
+       <div class="box" style="position:absolute;top:24px;right:24px;width:46%;background:rgba(255,255,255,.95)">${title('70%')}${lines(['100%','90%','75%'])}
+         <div class="row" style="gap:8px;margin-top:10px">${chip('5-Star')}${chip('200+')}${chip('US-Based')}</div></div></div>`);
+
+  h+=sec('Services','3 cols over tinted band, big icons',
+    `<div class="box dark" style="border-radius:var(--sketch)"><div class="center" style="display:flex;flex-direction:column"><div class="line t" style="width:40%;background:#777"></div></div><div style="height:16px"></div>
+       <div class="row">${SERVICES.map(([ic,nm])=>`<div style="flex:1;text-align:center;color:#fff"><div class="icon" style="margin:0 auto;width:48px;height:48px;border-color:var(--gold);font-size:20px">${ic}</div><div style="height:10px"></div><div class="line t" style="width:70%;margin:0 auto;background:#888"></div><div style="height:8px"></div><div class="line" style="width:90%;margin:4px auto;background:#666"></div></div>`).join('')}</div></div>`);
+
+  h+=sec('Pricing','dark band · glass cards',
+    `<div class="box dark"><div class="center" style="display:flex;flex-direction:column"><div class="line t" style="width:30%;background:#777"></div></div><div style="height:16px"></div>
+       <div class="row">${TIERS.map(([nm,pr],i)=>`<div class="box" style="flex:1;background:${i===1?'var(--gold)':'rgba(255,255,255,.95)'};position:relative">${i===1?'<div class="badge">★ Popular</div>':''}<div style="text-align:center">${title('50%')}<div style="font-family:Caveat;font-weight:700;font-size:30px">${pr}<span style="font-size:13px">/mo</span></div></div><div style="height:8px"></div>${lines(['100%','85%','95%'])}<div style="height:10px"></div>${btn('Choose',i===1)}</div>`).join('')}</div></div>`);
+
+  h+=sec('Testimonials','full-bleed image + single quote',
+    `<div style="position:relative">${img('full-bleed portrait','hero')}
+       <div class="overlay" style="background:rgba(45,45,45,.3)"><div class="box" style="max-width:60%;text-align:center;background:rgba(255,255,255,.95)">${stars()}${lines(['100%','90%','60%'])}<div class="tagL" style="margin-top:8px">— Sarah, Austin TX</div></div></div>
+       <span class="callout" style="left:14px;bottom:10px">carousel · ● ○ ○</span></div>`);
+
+  h+=sec('Blog (SEO)','edge-to-edge image cards',
+    `<div class="row" style="gap:0;border:2px solid var(--ink);border-radius:var(--sketch);overflow:hidden">
+       ${['Training','Nutrition','Mindset'].map((c,i)=>`<div style="flex:1;${i<2?'border-right:2px solid var(--ink)':''};position:relative">${img(c,'tall')}<div class="overlay" style="align-items:flex-end;background:linear-gradient(0deg,rgba(45,45,45,.4),transparent)"><div style="padding:12px;width:100%"><span class="chip" style="background:var(--gold)">${c}</span><div style="height:8px"></div><div class="line t" style="width:85%;background:#fff"></div></div></div></div>`).join('')}</div>`);
+
+  h+=sec('FAQ','large-type accordion',
+    `<div class="col">${[0,1,2,3,4].map(()=>`<div class="acc" style="padding:16px 18px"><div class="q" style="height:12px"></div><div class="pm" style="font-size:24px">+</div></div>`).join('')}</div>`);
+
+  h+=sec('Contact','split · full-bleed image side',
+    `<div class="row" style="gap:0;border:2px solid var(--ink);border-radius:var(--sketch);overflow:hidden">
+       <div style="flex:1">${img('motivational image','tall')}</div>
+       <div class="box" style="flex:1.1;border:0;border-radius:0" ><div class="col">${title('60%')}<div class="input"><span>Name</span></div><div class="input"><span>Email</span></div><div class="input"><span>Service Interest ▾</span></div><div class="input area"><span>Message…</span></div>${btn('Send Message',true)}<div style="text-align:center">${note('responds within 24 hrs')}</div></div></div></div>`);
+
+  h+=sec('Footer','full dark',
+    `<div class="box dark row" style="align-items:center"><div style="flex:1.4"><div class="brandmark" style="font-size:22px;color:#fff">Fit With Me</div><div class="line sm" style="width:70%;background:#555"></div></div>
+      <div class="navlinks" style="flex:1"><span style="background:#666"></span><span style="background:#666"></span><span style="background:#666"></span></div>
+      <div class="row" style="gap:10px;flex:.8;justify-content:flex-end">${icon('in')}${icon('ig')}${icon('p')}</div></div>`);
+
+  return h;
+}
+
+/* ---------------- mount ---------------- */
+document.getElementById('pageA').innerHTML = dirA();
+document.getElementById('pageB').innerHTML = dirB();
+document.getElementById('pageC').innerHTML = dirC();
+
+/* tabs */
+const pages={A:'pageA',B:'pageB',C:'pageC'};
+document.getElementById('tabs').addEventListener('click',e=>{
+  const t=e.target.closest('.tab'); if(!t)return;
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');
+  const go=t.dataset.go;
+  Object.entries(pages).forEach(([k,id])=>document.getElementById(id).hidden=(k!==go));
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* annotation toggle */
+const nt=document.getElementById('noteToggle');
+nt.addEventListener('click',()=>{
+  nt.classList.toggle('on');
+  document.body.classList.toggle('no-notes',!nt.classList.contains('on'));
+});
+
+/* device toggle */
+document.getElementById('device').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  document.querySelectorAll('#device button').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  document.body.classList.toggle('mobile',b.dataset.dev==='mobile');
+});
+</script>
+</body>
+</html>
